@@ -1,6 +1,6 @@
 # ✂️ Excel Splitter
 
-Aplikasi ini dibuat untuk memecah file Excel besar menjadi beberapa file kecil. (Dipecah per row, misalnya 1 file jadi berapa row gitu)
+Aplikasi ini dibuat untuk memecah file Excel besar menjadi beberapa file kecil. (Dipecah per row, misalnya 1 file jadi berapa row)
 
 ## 🛠️ Teknologi yang Digunakan
 

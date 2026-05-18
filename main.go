@@ -85,8 +85,12 @@ func copyCellPreserved(
 
 	// 2. Write value based on type
 	switch cellType {
-	case excelize.CellTypeNumber:
+	case excelize.CellTypeNumber, excelize.CellTypeUnset:
 		raw, _ := srcFile.GetCellValue(srcSheet, srcCell)
+		if raw == "" {
+			// Empty cell — nothing to write, but we still copy style below
+			break
+		}
 		if val, err := strconv.ParseFloat(raw, 64); err == nil {
 			// Preserve integer values without floating point noise
 			if val == math.Trunc(val) && !strings.Contains(raw, ".") {
@@ -115,9 +119,6 @@ func copyCellPreserved(
 	case excelize.CellTypeSharedString, excelize.CellTypeInlineString:
 		raw, _ := srcFile.GetCellValue(srcSheet, srcCell)
 		dstFile.SetCellValue(dstSheet, dstCell, raw)
-
-	case excelize.CellTypeUnset:
-		// Empty cell — nothing to write, but we still copy style below
 
 	default:
 		raw, _ := srcFile.GetCellValue(srcSheet, srcCell)
